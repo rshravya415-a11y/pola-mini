@@ -1,0 +1,9 @@
+{
+  "name": "pola-mini",
+  "version": "1.0.0",
+  "description": "Pola Mini — Vintage French editorial photobooth website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

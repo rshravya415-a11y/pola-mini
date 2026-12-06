@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pola Mini — Vintage Editorial Photobooth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=La+Belle+Aurore&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle warm paper texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Scattered delicate pencil sketch margin decorations -->
+  <div class="sketch-layer" id="sketch-layer" aria-hidden="true"></div>
+
+  <!-- Editorial Top Chrome -->
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="brand-link" id="brand-home-btn" aria-label="Return to Pola Mini home">
+        <span class="brand-mark">Pola Mini</span>
+        <span class="brand-edition">N° 01</span>
+      </button>
+    </div>
+
+    <nav class="step-tracker" aria-label="Photobooth steps" id="step-tracker">
+      <span class="step-item is-active" data-step="welcome">01 · Cover</span>
+      <span class="step-sep">/</span>
+      <span class="step-item" data-step="filters">02 · Film</span>
+      <span class="step-sep">/</span>
+      <span class="step-item" data-step="settings">03 · Strip</span>
+      <span class="step-sep">/</span>
+      <span class="step-item" data-step="booth">04 · Pose</span>
+      <span class="step-sep">/</span>
+      <span class="step-item" data-step="result">05 · Keepsake</span>
+    </nav>
+  </header>
+
+  <main class="page-stage">
+    <!-- ==================== 1. LANDING PAGE ==================== -->
+    <section class="view is-active" id="view-welcome" aria-labelledby="landing-title">
+      <div class="editorial-spread">
+        <div class="spread-meta-row">
+          <span class="mono-tag">CABINE PHOTOGRAPHIQUE · 35MM</span>
+          <span class="script-note">made for your pretty little moments</span>
+          <span class="mono-tag">PARIS — ATELIER</span>
+        </div>
+
+        <div class="landing-grid">
+          <div class="landing-copy">
+            <p class="kicker">AUTOPORTRAIT &amp; JOURNAL</p>
+            <h1 class="display-title" id="landing-title">
+              Pola<br /><em>Mini</em>
+            </h1>
+            <p class="tagline">“A little moment, captured forever”</p>
+
+            <div class="landing-notes">
+              <p class="editorial-body">
+                Step behind the linen curtain. Choose your film tone, strike two or four unhurried poses, and take home a freshly printed strip from our pocket studio.
+              </p>
+            </div>
+
+            <div class="landing-actions">
+              <button type="button" class="btn-primary" id="start-btn">
+                <span>START</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <span class="micro-caption">free · instant png keepsake</span>
+            </div>
+          </div>
+
+          <div class="landing-illustration-wrap">
+            <div class="sketch-frame">
+              <div class="tape-strip tape-top-left" aria-hidden="true"></div>
+              <div class="tape-strip tape-bottom-right" aria-hidden="true"></div>
+              <div id="hero-camera-sketch" class="hero-camera-sketch"></div>
+              <div class="fig-caption">
+                <span>Fig. 01 — Pocket Leica &amp; Cabine Lens</span>
+                <span class="script-small">click, breathe, keep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-footer-strip">
+          <span>01. Select Editorial Film</span>
+          <span class="dot-sep">✦</span>
+          <span>02. Choose 2 or 4 Frames</span>
+          <span class="dot-sep">✦</span>
+          <span>03. 3-2-1 Countdown &amp; Print</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FILTER SELECTION PAGE ==================== -->
+    <section class="view" id="view-filters" aria-labelledby="filters-title">
+      <div class="section-shell">
+        <div class="section-header">
+          <div>
+            <p class="kicker">CHAPTER II · DEVELOPING BATH</p>
+            <h2 class="section-title" id="filters-title">Select your <em>film tone</em></h2>
+          </div>
+          <p class="script-note">each emulsion tells a different story</p>
+        </div>
+
+        <div class="filters-layout">
+          <!-- Left: Editorial Live Preview Card -->
+          <div class="filter-preview-column">
+            <div class="editorial-frame">
+              <div class="preview-canvas-wrap">
+                <canvas id="filter-sample-canvas" width="480" height="360" aria-label="Selected film filter preview"></canvas>
+                <div class="preview-stamp" id="selected-filter-badge">NOIR</div>
+              </div>
+              <div class="preview-caption">
+                <span class="preview-filter-title" id="selected-filter-name">Noir</span>
+                <span class="preview-filter-desc" id="selected-filter-desc">High-contrast Parisian silver gelatin monochrome.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 6 Editorial Filter Options -->
+          <div class="filter-grid" id="filter-grid" role="radiogroup" aria-label="Film filters">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" class="btn-secondary" id="filters-back-btn">← BACK</button>
+          <button type="button" class="btn-primary" id="filters-next-btn">
+            <span>CHOOSE STRIP LAYOUT</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PHOTO SETTINGS PAGE ==================== -->
+    <section class="view" id="view-settings" aria-labelledby="settings-title">
+      <div class="section-shell">
+        <div class="section-header">
+          <div>
+            <p class="kicker">CHAPTER III · STRIP FORMAT</p>
+            <h2 class="section-title" id="settings-title">How many <em>little frames?</em></h2>
+          </div>
+          <p class="script-note">two for a quick glance, four for the whole story</p>
+        </div>
+
+        <div class="settings-grid" role="radiogroup" aria-label="Number of photos in strip">
+          <button type="button" class="strip-option" data-count="2" id="option-2-photos" aria-checked="false" role="radio">
+            <div class="strip-option-head">
+              <span class="mono-tag">FORMAT A · DUO</span>
+              <span class="check-circle" aria-hidden="true"></span>
+            </div>
+            <div class="strip-diagram strip-diagram-2" aria-hidden="true">
+              <div class="diagram-frame"><span>01</span></div>
+              <div class="diagram-frame"><span>02</span></div>
+              <div class="diagram-foot">POLA MINI</div>
+            </div>
+            <div class="strip-option-body">
+              <h3>2-Photo Strip</h3>
+              <p>A crisp petite duo. Ideal for quick keepsakes and intimate portraits.</p>
+            </div>
+          </button>
+
+          <button type="button" class="strip-option is-selected" data-count="4" id="option-4-photos" aria-checked="true" role="radio">
+            <div class="strip-option-head">
+              <span class="mono-tag">FORMAT B · CLASSIC</span>
+              <span class="check-circle" aria-hidden="true"></span>
+            </div>
+            <div class="strip-diagram strip-diagram-4" aria-hidden="true">
+              <div class="diagram-frame"><span>01</span></div>
+              <div class="diagram-frame"><span>02</span></div>
+              <div class="diagram-frame"><span>03</span></div>
+              <div class="diagram-frame"><span>04</span></div>
+              <div class="diagram-foot">POLA MINI</div>
+            </div>
+            <div class="strip-option-body">
+              <h3>4-Photo Strip</h3>
+              <p>The authentic vintage French photobooth strip—four poses in vertical sequence.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="settings-summary-bar">
+          <span>Selected film: <strong id="summary-filter-label">Noir</strong></span>
+          <span class="dot-sep">·</span>
+          <span>Layout: <strong id="summary-count-label">4 Photos</strong></span>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" class="btn-secondary" id="settings-back-btn">← BACK</button>
+          <button type="button" class="btn-primary" id="settings-next-btn">
+            <span>ENTER THE BOOTH</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PHOTOBOOTH PAGE ==================== -->
+    <section class="view" id="view-booth" aria-labelledby="booth-title">
+      <div class="section-shell booth-shell">
+        <div class="section-header compact">
+          <div>
+            <p class="kicker">CHAPTER IV · LA CABINE</p>
+            <h2 class="section-title" id="booth-title">Step inside &amp; <em>pose</em></h2>
+          </div>
+
+          <div class="booth-toolbar">
+            <span class="mono-tag" id="booth-status-tag">READY · 0 / 4</span>
+          </div>
+        </div>
+
+        <div class="booth-stage-grid">
+          <div class="viewfinder-column">
+            <div class="viewfinder-frame">
+              <video id="webcam-video" autoplay playsinline muted></video>
+              <div class="filter-tint-overlay" id="filter-tint-overlay" aria-hidden="true"></div>
+              <div class="viewfinder-crosshair" aria-hidden="true"></div>
+
+              <!-- 3-2-1 Countdown Overlay -->
+              <div class="countdown-overlay" id="countdown-overlay" hidden>
+                <span class="countdown-sub" id="countdown-pose-label">POSE 1 OF 4</span>
+                <span class="countdown-number" id="countdown-number">3</span>
+              </div>
+
+              <!-- Developing / Processing Overlay -->
+              <div class="developing-overlay" id="developing-overlay" hidden>
+                <span class="script-note">developing your little moment…</span>
+              </div>
+
+              <!-- Shutter Flash -->
+              <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+
+              <!-- Camera Permission / Fallback Prompt -->
+              <div class="camera-permission-overlay" id="camera-permission-overlay">
+                <div class="permission-box">
+                  <div id="mini-camera-sketch" class="mini-camera-sketch"></div>
+                  <h3 id="permission-heading">Camera access needed</h3>
+                  <p id="permission-message">
+                    Allow your webcam so Pola Mini can mirror your pose and capture your photo strip. Everything stays right here on your device.
+                  </p>
+                  <div class="permission-actions">
+                    <button type="button" class="btn-primary" id="enable-camera-btn">ALLOW CAMERA</button>
+                    <label class="btn-secondary file-upload-btn" for="upload-fallback-input">
+                      UPLOAD PHOTOS INSTEAD
+                    </label>
+                    <input
+                      type="file"
+                      id="upload-fallback-input"
+                      accept="image/*"
+                      multiple
+                      hidden
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booth-controls">
+              <button type="button" class="btn-secondary" id="booth-back-btn">← SETTINGS</button>
+              <button type="button" class="btn-primary btn-capture" id="start-capture-btn" disabled>
+                <span class="shutter-dot" aria-hidden="true"></span>
+                <span id="start-capture-label">TAKE 4 PHOTOS</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Film Roll / Strip Slot Preview -->
+          <aside class="film-progress-column" aria-label="Captured frames preview">
+            <div class="progress-header">
+              <span class="mono-tag">CONTACT SHEET</span>
+              <span class="script-small" id="booth-filter-note">Film: Noir</span>
+            </div>
+            <div class="slot-list" id="booth-slot-list">
+              <!-- Populated dynamically with 2 or 4 slots -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FINAL STRIP PAGE ==================== -->
+    <section class="view" id="view-result" aria-labelledby="result-title">
+      <div class="section-shell result-shell">
+        <div class="section-header">
+          <div>
+            <p class="kicker">CHAPTER V · YOUR KEEPSAKE</p>
+            <h2 class="section-title" id="result-title">Fresh from the <em>darkroom</em></h2>
+          </div>
+          <p class="script-note">made for your pretty little moments</p>
+        </div>
+
+        <div class="result-layout">
+          <div class="strip-showcase">
+            <div class="strip-paper-mount">
+              <canvas id="final-strip-canvas" aria-label="Your generated photobooth strip"></canvas>
+            </div>
+          </div>
+
+          <div class="result-sidebar">
+            <div class="journal-card">
+              <p class="kicker">SCRAPBOOK DETAILS</p>
+              <h3 class="journal-heading">Personalize your strip</h3>
+
+              <div class="field-group">
+                <label class="field-label" for="strip-note-input">Handwritten journal note</label>
+                <input
+                  type="text"
+                  id="strip-note-input"
+                  class="editorial-input"
+                  maxlength="34"
+                  placeholder="a little moment, captured forever"
+                  value="a little moment"
+                />
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Paper border tone</span>
+                <div class="border-tone-choices" role="radiogroup" aria-label="Strip paper border tone">
+                  <button type="button" class="tone-btn is-selected" data-tone="ivory">Warm Ivory</button>
+                  <button type="button" class="tone-btn" data-tone="rose">Dusty Rose</button>
+                  <button type="button" class="tone-btn" data-tone="noir">Ink Noir</button>
+                </div>
+              </div>
+
+              <div class="result-meta">
+                <span>Film: <strong id="result-filter-label">Noir</strong></span>
+                <span>Frames: <strong id="result-count-label">4</strong></span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-primary btn-download" id="download-strip-btn">
+                <span>DOWNLOAD MY STRIP</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </button>
+              <button type="button" class="btn-secondary" id="retake-btn">RETAKE</button>
+              <button type="button" class="btn-ghost" id="start-again-btn">START AGAIN</button>
+            </div>
+
+            <p class="download-feedback" id="download-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>POLA MINI — HAND-DRAWN PHOTOBOOTH JOURNAL</span>
+    <span class="script-small">all photos stay privately in your browser</span>
+  </footer>
+
+  <script src="sketches.js"></script>
+  <script src="audio.js"></script>
+  <script src="filters.js"></script>
+  <script src="strip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
